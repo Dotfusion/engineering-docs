@@ -9,6 +9,7 @@ A boilerplate exists so that the decisions in this handbook arrive already made.
 | Repository | Visibility | What it carries |
 | --- | --- | --- |
 | `Dotfusion/engineering-docs` | Public | The standards in this handbook, and the Claude Code skills that enforce them. This repository. |
+| `Dotfusion/engineering-docs-private` | Private | The Claude Code skills only our own developers use, including the two that finish a boilerplate install. |
 | `Dotfusion/template-project` | Private | The canonical `/docs` template every project copies. |
 | Next.js and AgilityCMS boilerplate | Private | A configured Next.js front end wired to AgilityCMS. |
 | Next.js and Storyblok boilerplate | Private | A configured Next.js front end wired to Storyblok. |
@@ -20,7 +21,7 @@ To confirm: the repository names of the two front-end boilerplates, their access
 ## Starting a project
 
 1. **Clone the boilerplate that matches the CMS.** Do not start from an empty Next.js install, and do not copy a previous client project. A previous project carries that client's decisions mixed in with our defaults, and separating them later costs more than starting clean.
-2. **Finish the install with the matching skill.** `finish-the-install-agility` or `finish-the-install-storyblok` completes the per-project setup: environment variables, brand colors, fonts, and site metadata, then verifies the result. Both skills are written to ask for the values they need rather than guess, and to leave secrets in 1Password.
+2. **Finish the install with the matching skill.** `finish-the-install-agility` or `finish-the-install-storyblok` completes the per-project setup: environment variables, brand colors, fonts, and site metadata, then verifies the result. Both skills are written to ask for the values they need rather than guess, and to leave secrets in 1Password. They ship in our private plugin, so invoke one as `/dotfusion-docs-private:finish-the-install-agility` or `/dotfusion-docs-private:finish-the-install-storyblok`. See [The private plugin](../ai/PLUGIN-SETUP.md#the-private-plugin).
 3. **Set up the secrets.** Create the project's 1Password Developer environment, named exactly after the repository, and populate it. See [How to manage .env files](../security/how-to-manage-env.md). The `.env.sample` in the boilerplate is the list of what the project needs.
 4. **Scaffold the documentation.** Run the `project-docs` skill to create `/docs` from `template-project`, and `project-readme` to write the root `README.md` from the actual codebase. Both are described in [Documentation standards](../ai/documentation-standards.md).
 5. **Wire the pipeline.** Confirm the checks in [CI/CD](../delivery/ci-cd.md) run on a pull request, and set them as required branch-protection rules before the first real branch exists. Adding required checks to a repository with open pull requests is more disruptive than adding them on day one.
@@ -37,7 +38,7 @@ Existing projects do not automatically inherit a boilerplate change. Bringing an
 
 ## Why the boilerplates are private
 
-The boilerplates and `template-project` are private because they carry configuration, integration details, and infrastructure assumptions specific to how we operate. This handbook is public because publishing a standard costs nothing. That is the same split described in [what never goes in this repository](../README.md#what-never-goes-in-this-repository).
+The boilerplates and `template-project` are private because they carry configuration, integration details, and infrastructure assumptions specific to how we operate. The skills that finish a boilerplate install are private for the same reason: they describe the inside of those repositories. This handbook is public because publishing a standard costs nothing. That is the same split described in [what never goes in this repository](../README.md#what-never-goes-in-this-repository).
 
 ## Related
 

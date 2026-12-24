@@ -70,6 +70,9 @@ These do work rather than routing. Invoke them directly when the task matches:
 - `project-readme` to generate or refresh the root `README.md`.
 - `project-docs` to scaffold or audit the project's `/docs` folder.
 - `writing-guidelines` to review any prose you produce.
+
+Two more are internal. They ship in the `dotfusion-docs-private` plugin, which only Dotfusion's own developers have, so do not suggest them to a partner or a client:
+
 - `finish-the-install-agility` for the per-project setup of the Next.js + AgilityCMS boilerplate.
 - `finish-the-install-storyblok` for the per-project setup of the Next.js + Storyblok boilerplate.
 

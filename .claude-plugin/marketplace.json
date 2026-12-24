@@ -4,12 +4,12 @@
     "name": "Dotfusion Engineering",
     "url": "https://github.com/Dotfusion/engineering-docs"
   },
-  "description": "Dotfusion's engineering standards, as Claude Code skills.",
+  "description": "Dotfusion's engineering standards as Claude Code skills, plus the internal skills for our own developers.",
   "plugins": [
     {
       "name": "dotfusion-docs",
       "source": "./",
-      "description": "Applies Dotfusion's engineering standards while you work: routes a task to the standard that governs it, generates and audits project READMEs and /docs, finishes the per-project setup of our Next.js boilerplates, and reviews prose, tests, React performance, and accessibility.",
+      "description": "Applies Dotfusion's engineering standards while you work: routes a task to the standard that governs it, reviews a change before it merges, generates and audits project READMEs and /docs, and reviews prose, tests, React performance, and accessibility.",
       "skills": "./ai/skills",
       "strict": false
     },

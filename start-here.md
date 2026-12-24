@@ -6,7 +6,7 @@ This handbook holds every engineering standard we work to. You do not need to re
 
 [Developer onboarding](process/developer-onboarding.md) covers your first 90 days: the five accounts you need and who grants each, the tools to install on a new machine, the four documents to read first, and what is expected by day 30, day 60, and day 90. Start there rather than here.
 
-The short version, if you have a laptop and nothing else on it: install the Claude desktop app and the Claude Code command line client, sign in with your Dotfusion account so our plugin installs itself, check that all twelve team skills loaded, and run `/dotfusion-docs:onboarding`. The skill walks the rest, including the reading, and tells you what your machine is missing instead of leaving you to find out. You take no tickets for the first 30 days. Run the skill again at any point in the 90 days to see what comes next.
+The short version, if you have a laptop and nothing else on it: install the Claude desktop app and the Claude Code command line client, sign in to GitHub so our private plugin can install, sign in to Claude with your Dotfusion account so both of our plugins install themselves, check that every team skill loaded, and run `/dotfusion-docs-private:onboarding`. The skill walks the rest, including the reading, and tells you what your machine is missing instead of leaving you to find out. You take no tickets for the first 30 days. Run the skill again at any point in the 90 days to see what comes next.
 
 Keep the [Glossary](engineering/glossary.md) open for the first month. It defines every acronym the handbook uses, including AODA, WCAG, SAST, ADR, POUR, and UAT.
 

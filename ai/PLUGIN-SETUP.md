@@ -1,12 +1,12 @@
 # Dotfusion Claude Code plugins setup
 
-Our team skills are distributed as a Claude Code plugin, `dotfusion-docs`, from this repository (`Dotfusion/engineering-docs`), which doubles as a plugin marketplace named `dotfusion`. The skill is the source of truth; `ai/documentation-standards.md` is the human-readable explainer that points back to it.
+Our team skills are distributed as two Claude Code plugins from one marketplace. The marketplace is named `dotfusion` and is this repository (`Dotfusion/engineering-docs`). The `dotfusion-docs` plugin is this repository, and holds the nine public skills. The `dotfusion-docs-private` plugin is a private repository, and holds the three skills only our own developers use. The skill is the source of truth; `ai/documentation-standards.md` is the human-readable explainer that points back to it.
 
 This page covers how the plugin reaches a developer, how to check that every skill is installed, and how to author skills. A new developer follows [Developer onboarding](../process/developer-onboarding.md), which links here for the checks.
 
 ## How the organization installs the plugin
 
-This is how Dotfusion is set up today. The marketplace and the plugin are registered in the Claude organization's server-managed settings. When a developer signs in to Claude Code with their Dotfusion account, Claude Code downloads those settings. They apply when Claude Code starts, so the plugin installs the next time the developer starts Claude Code after signing in, and then stays updated on every push to `main`. The developer types no install command. In `claude plugin list`, the plugin shows `Scope: managed`.
+This is how Dotfusion is set up today. The marketplace and both plugins are registered in the Claude organization's server-managed settings. When a developer signs in to Claude Code with their Dotfusion account, Claude Code downloads those settings. They apply when Claude Code starts, so both plugins install the next time the developer starts Claude Code after signing in, and then stay updated on every push to the `main` branch of their repository. The developer types no install command. In `claude plugin list`, each plugin shows `Scope: managed`.
 
 The managed settings contain:
 
@@ -19,7 +19,8 @@ The managed settings contain:
     }
   },
   "enabledPlugins": {
-    "dotfusion-docs@dotfusion": true
+    "dotfusion-docs@dotfusion": true,
+    "dotfusion-docs-private@dotfusion": true
   }
 }
 ```
@@ -49,9 +50,7 @@ Then turn auto-update on: run `/plugin`, open the Marketplaces tab, select `dotf
 
 Three skills are for our own developers only: `onboarding`, `finish-the-install-agility`, and `finish-the-install-storyblok`. They ship in a second plugin, `dotfusion-docs-private`, whose source is the private repository `Dotfusion/engineering-docs-private`. The same `dotfusion` marketplace lists it, so there is no second marketplace to add.
 
-The three skills are moving. Until they are removed from this repository, they load from both plugins, and the copy to use is the one with the `dotfusion-docs-private:` prefix.
-
-`To confirm`: the organization's managed settings do not enable `dotfusion-docs-private@dotfusion` yet. Until they do, install it from a Claude Code session, after the access steps below:
+The organization's managed settings enable it as `dotfusion-docs-private@dotfusion`, so it installs itself like the public plugin, once the access below is in place. If `claude plugin list` does not show it, fix the access first, then install it from a Claude Code session:
 
 ```text
 /plugin install dotfusion-docs-private@dotfusion
@@ -100,21 +99,27 @@ First confirm the plugin itself. In Terminal, run:
 claude plugin list
 ```
 
-`dotfusion-docs@dotfusion` must appear with `Status: ✔ enabled`.
+`dotfusion-docs@dotfusion` and `dotfusion-docs-private@dotfusion` must both appear with `Status: ✔ enabled`.
 
-Then list what the plugin loaded:
+Then list what each plugin loaded:
 
 ```bash
 claude plugin details dotfusion-docs@dotfusion
+claude plugin details dotfusion-docs-private@dotfusion
 ```
 
-Its `Skills (12)` line names every skill the plugin installs, and in a Claude Code session each one also appears when you type `/dotfusion-docs:`. All twelve must be there:
+Each prints a `Skills` line that names every skill the plugin installs. In a Claude Code session, each skill also appears when you type `/dotfusion-docs:` or `/dotfusion-docs-private:`.
 
-- `accessibility`
-- `engineering-standards`
+The private plugin prints `Skills (3)`, and all three must be there:
+
 - `finish-the-install-agility`
 - `finish-the-install-storyblok`
 - `onboarding`
+
+The public plugin prints `Skills (9)`, and all nine must be there:
+
+- `accessibility`
+- `engineering-standards`
 - `playwright-best-practices`
 - `playwright-cli`
 - `pr-review`
@@ -123,7 +128,7 @@ Its `Skills (12)` line names every skill the plugin installs, and in a Claude Co
 - `react-best-practices`, whose `SKILL.md` names itself `vercel-react-best-practices`
 - `writing-guidelines`
 
-When a skill is added to or removed from `ai/skills/`, update this list in the same pull request.
+When a skill is added to or removed from `ai/skills/` in either repository, update these lists as part of the same change.
 
 ## Keep one copy of each skill
 
@@ -142,13 +147,13 @@ Restart Claude Code after removing a copy, then repeat the check in [Check that 
 
 ## How updates apply
 
-Updates are fetched at startup. When a new version lands you'll see a prompt to run `/reload-plugins` to activate it without restarting. Because the plugin declares no fixed `version`, every commit to `main` counts as a new version, so an update always pulls the latest.
+Updates are fetched at startup. When a new version lands you'll see a prompt to run `/reload-plugins` to activate it without restarting. Because neither plugin declares a fixed `version`, every commit to the `main` branch of a plugin's repository counts as a new version of that plugin, so an update always pulls the latest.
 
 ## Using a skill
 
-Skills trigger automatically when your request matches their description, or you can invoke one explicitly with `/dotfusion-docs:<skill-name>`. For example, the README skill runs when you ask Claude to document a repo, or via `/dotfusion-docs:project-readme`.
+Skills trigger automatically when your request matches their description, or you can invoke one explicitly with `/dotfusion-docs:<skill-name>`. A skill from the private plugin uses its own prefix, `/dotfusion-docs-private:<skill-name>`. For example, the README skill runs when you ask Claude to document a repo, or via `/dotfusion-docs:project-readme`.
 
-Start from `engineering-standards`: it is the single entry point that routes a task to the standard that governs it and names the non-negotiable rules. If you are new to the handbook itself, [start-here.md](../start-here.md) routes you by what you are trying to do. The `finish-the-install-agility` and `finish-the-install-storyblok` skills complete per-project setup right after cloning a boilerplate. See the [skills table](../README.md#what-the-skills-do) for what each one does.
+Start from `engineering-standards`: it is the single entry point that routes a task to the standard that governs it and names the non-negotiable rules. If you are new to the handbook itself, [start-here.md](../start-here.md) routes you by what you are trying to do. The `finish-the-install-agility` and `finish-the-install-storyblok` skills complete per-project setup right after cloning a boilerplate, and ship in the private plugin. See the [skills table](../README.md#what-the-skills-do) for what each one does.
 
 ## Authoring skills locally
 
@@ -160,6 +165,8 @@ claude --plugin-dir /path/to/engineering-docs
 
 Edit `ai/skills/<name>/SKILL.md`, run `/reload-plugins` to reload, and commit and push when you're happy.
 
+The three internal skills are edited in `Dotfusion/engineering-docs-private`, under the same `ai/skills/` path. A skill there cannot use `${CLAUDE_PLUGIN_ROOT}` to read a handbook document, because in that plugin the variable points at the private repository, which holds no handbook. It finds this plugin's folder with `claude plugin list --json` instead, as the `onboarding` skill does. `To confirm`: the command for loading that repository's skills from a local checkout, since it has no manifest of its own.
+
 Do not add a folder named `agents/` at the repository root. The plugin's root is this whole repository, and Claude Code loads every Markdown file under a plugin's `agents/` folder as a subagent, whatever the manifest lists. That is why the handbook's agent files live in `ai/`.
 
 ## Troubleshooting
@@ -168,7 +175,7 @@ Do not add a folder named `agents/` at the repository root. The plugin's root is
 - **The skills do not appear.** Run `/plugin` and confirm `dotfusion` is listed under Marketplaces and `dotfusion-docs` is enabled. A marketplace added but not installed shows no skills.
 - **The private plugin does not install or update.** Run the test command in [Access the private plugin needs](#access-the-private-plugin-needs). If it asks for a password or fails, your machine has no stored GitHub credential, or your account cannot read the private repository. Fix that, restart Claude Code, and run `/plugin install dotfusion-docs-private@dotfusion`.
 - **A skill behaves like an older version, or appears twice.** A copy of it is installed outside the plugin. See [Keep one copy of each skill](#keep-one-copy-of-each-skill).
-- **A skill does not trigger.** Invoke it explicitly as `/dotfusion-docs:<skill-name>` to confirm it loaded. If the explicit call works and the automatic trigger does not, the skill's `description` does not match how you phrased the request, which is a bug worth reporting.
+- **A skill does not trigger.** Invoke it explicitly as `/dotfusion-docs:<skill-name>`, or `/dotfusion-docs-private:<skill-name>` for an internal skill, to confirm it loaded. If the explicit call works and the automatic trigger does not, the skill's `description` does not match how you phrased the request, which is a bug worth reporting.
 - **An update has not arrived.** Updates are fetched at startup, so restart Claude Code, then run `/reload-plugins`. If you installed the plugin yourself, confirm auto-update is on under `/plugin`, Marketplaces, `dotfusion`.
 - **You are editing a skill and seeing the old version.** Start Claude Code with `claude --plugin-dir /path/to/engineering-docs` so your local checkout wins, and run `/reload-plugins` after each edit.
 

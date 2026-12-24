@@ -32,7 +32,9 @@ You do not install it by hand. The Dotfusion Claude organization installs the pl
 /plugin install dotfusion-docs --marketplace Dotfusion/engineering-docs
 ```
 
-[Claude Code plugins setup](ai/PLUGIN-SETUP.md) covers the manual install for when that does not happen, how to check that all twelve skills loaded, how to remove a stale copy of a skill, and how to author skills locally.
+[Claude Code plugins setup](ai/PLUGIN-SETUP.md) covers the manual install for when that does not happen, how to check that every skill loaded, how to remove a stale copy of a skill, and how to author skills locally.
+
+The `dotfusion-docs` plugin holds nine skills, and anyone can install it. Three more skills are for our own developers only: one runs a new developer's onboarding, and two finish the setup of a project cloned from our private boilerplates. They ship in a second plugin, `dotfusion-docs-private`, from a private repository. See [The private plugin](ai/PLUGIN-SETUP.md#the-private-plugin).
 
 ### What the skills do
 
@@ -40,9 +42,9 @@ Find a skill by the task in front of you, not by its name.
 
 | When you are | Use | What it does |
 | --- | --- | --- |
-| In your first 90 days | [`onboarding`](ai/skills/onboarding/) | Runs a 30/60/90-day plan: learn and get our own website running, then your first tickets on that website, then one feature from concept to release |
+| In your first 90 days | `onboarding`, in our private plugin | Runs the 30/60/90-day plan in [Developer onboarding](process/developer-onboarding.md): learn and get our own website running, then your first tickets on that website, then one feature from concept to release |
 | About to write or change code | [`engineering-standards`](ai/skills/engineering-standards/) | Routes the task to the standard that governs it and names the rules that block a merge. Start here. |
-| Setting up a freshly cloned project | [`finish-the-install-agility`](ai/skills/finish-the-install-agility/) [`finish-the-install-storyblok`](ai/skills/finish-the-install-storyblok/) | Completes per-project setup for the AgilityCMS or Storyblok boilerplate: environment variables, brand colors, fonts, metadata, then verifies it |
+| Setting up a freshly cloned project | `finish-the-install-agility` or `finish-the-install-storyblok`, in our private plugin | Completes per-project setup for the AgilityCMS or Storyblok boilerplate: environment variables, brand colors, fonts, metadata, then verifies it |
 | About to open a pull request | [`pr-review`](ai/skills/pr-review/) | Reviews a diff against the handbook: the rules that block a merge, correctness, accessibility, secrets, tests, and whether docs changed with behavior |
 | Documenting a repository | [`project-readme`](ai/skills/project-readme/) | Writes the root `README.md` from the actual codebase, asking about what it cannot determine |
 | Setting up or auditing project docs | [`project-docs`](ai/skills/project-docs/) | Scaffolds `/docs`, fills it from the code, audits it for drift, and records architecture decisions |
