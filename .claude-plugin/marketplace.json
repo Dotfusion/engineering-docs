@@ -12,6 +12,16 @@
       "description": "Applies Dotfusion's engineering standards while you work: routes a task to the standard that governs it, generates and audits project READMEs and /docs, finishes the per-project setup of our Next.js boilerplates, and reviews prose, tests, React performance, and accessibility.",
       "skills": "./ai/skills",
       "strict": false
+    },
+    {
+      "name": "dotfusion-docs-private",
+      "source": {
+        "source": "github",
+        "repo": "Dotfusion/engineering-docs-private"
+      },
+      "description": "Internal skills for Dotfusion developers.",
+      "skills": "./ai/skills",
+      "strict": false
     }
   ]
 }

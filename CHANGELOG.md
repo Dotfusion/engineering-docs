@@ -8,6 +8,12 @@ Newest first. Date format is `YYYY-MM-DD`.
 
 ## Unreleased
 
+### Added, private plugin for internal skills
+
+- The `dotfusion` marketplace lists a second plugin, `dotfusion-docs-private`. Its source is the private repository `Dotfusion/engineering-docs-private`, which holds the skills only our own developers use: `onboarding`, `finish-the-install-agility`, and `finish-the-install-storyblok`. This repository stays public because it shows clients and partners how we work. The three skills still load from `dotfusion-docs` as well, until a later change removes them from this repository.
+- `ai/PLUGIN-SETUP.md` gained a section on the private plugin: the GitHub access it needs, how to store a credential with `gh auth login` and `gh auth setup-git`, and how to test it. It also corrects an earlier statement that a `GITHUB_TOKEN` environment variable is enough for background updates from a private repository. It is not: the token has to reach git through a credential helper.
+- The `Docs check` workflow no longer looks in this repository for the skills folder of a plugin whose source is another repository.
+
 ### Changed, onboarding is a 30/60/90-day plan
 
 - The `onboarding` skill now runs 90 days instead of ending at the first merged pull request. Days 1 to 30 are for learning, with no tickets. Days 31 to 60 hold the first merged pull request and progressively harder tickets. Days 61 to 90 are one feature in one of our projects, from concept and design through to release.

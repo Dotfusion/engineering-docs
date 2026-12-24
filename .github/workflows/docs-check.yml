@@ -54,6 +54,7 @@ jobs:
         run: |
           node --input-type=module -e '
             import { readFileSync, existsSync } from "node:fs";
+            import { join } from "node:path";
             const manifest = JSON.parse(readFileSync(".claude-plugin/marketplace.json", "utf8"));
             if (!manifest.plugins?.length) {
               console.error("marketplace.json declares no plugins");
@@ -61,7 +62,10 @@ jobs:
             }
             for (const plugin of manifest.plugins) {
               if (!plugin.skills) continue;
-              if (!existsSync(plugin.skills)) {
+              // A plugin whose source is another repository keeps its skills
+              // there, so there is no folder to check in this one.
+              if (typeof plugin.source !== "string") continue;
+              if (!existsSync(join(plugin.source, plugin.skills))) {
                 console.error(`plugin "${plugin.name}" points at a missing skills directory: ${plugin.skills}`);
                 process.exit(1);
               }
