@@ -16,6 +16,7 @@ This repository holds global standards: the way we work across every project. It
 | --- | --- |
 | A standard that should apply to every project | Here |
 | A correction, clarification, or broken link | Here |
+| A skill only our own developers use, such as onboarding | `Dotfusion/engineering-docs-private`. See [The private plugin](ai/PLUGIN-SETUP.md#the-private-plugin) |
 | How one project works, or an exception it needs | That project's repository, under `/docs` |
 | A decision affecting one project's architecture | That project's `/docs/decisions/`, as an architecture decision record |
 | Anything client-specific, private, or secret | Not here, ever. See [what never goes in this repository](README.md#what-never-goes-in-this-repository) |
@@ -56,7 +57,7 @@ A new document needs, at minimum:
 
 ## Changing a skill
 
-Skills live in [`ai/skills/`](ai/skills/) and are the executable form of these standards. To iterate without publishing, point Claude Code at your local checkout:
+Skills live in [`ai/skills/`](ai/skills/) and are the executable form of these standards. Three internal skills live in the private repository `Dotfusion/engineering-docs-private` instead, and are changed there. To iterate without publishing, point Claude Code at your local checkout:
 
 ```text
 claude --plugin-dir /path/to/engineering-docs

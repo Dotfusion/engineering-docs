@@ -12,7 +12,7 @@ Terms are grouped by the part of the work they belong to. Where a term has its o
 - **Override.** A documented, deliberate deviation from a global standard for one project, recorded in that project's `/docs` with its reason.
 - **Runbook.** Written steps for an operational task, such as a deploy, a rollback, or a recovery, that someone can follow under pressure without improvising.
 - **AGENTS.md.** The canonical writing standard for this repository, and the file AI coding tools read to learn our conventions. See [AGENTS.md](../ai/AGENTS.md).
-- **Skill.** A folder of instructions that Claude Code loads to perform a task our way. Distributed to the team through the `dotfusion-docs` plugin. See [Claude Code plugins setup](../ai/PLUGIN-SETUP.md).
+- **Skill.** A folder of instructions that Claude Code loads to perform a task our way. Distributed through the `dotfusion-docs` plugin, and through `dotfusion-docs-private` for the skills only our own developers use. See [Claude Code plugins setup](../ai/PLUGIN-SETUP.md).
 
 ## Development and delivery
 

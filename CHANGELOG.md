@@ -8,6 +8,14 @@ Newest first. Date format is `YYYY-MM-DD`.
 
 ## Unreleased
 
+### Changed, internal skills moved to the private plugin
+
+- `onboarding`, `finish-the-install-agility`, and `finish-the-install-storyblok` are removed from this repository. They now load only from the `dotfusion-docs-private` plugin, so their commands change: `/dotfusion-docs:onboarding` is now `/dotfusion-docs-private:onboarding`, and the same for the two install skills. The `dotfusion-docs` plugin holds nine skills, and the private plugin three.
+- A developer needs read access to `Dotfusion/engineering-docs-private` and a stored GitHub credential to receive the three skills. `process/developer-onboarding.md` now installs Homebrew, `git`, and the GitHub CLI and signs in to GitHub on day zero, before Claude Code starts, because the private plugin cannot install without them.
+- `ai/PLUGIN-SETUP.md` lists the nine public and three private skills to check against, and shows both plugins in the organization's managed settings.
+- `README.md`, `start-here.md`, `CONTRIBUTING.md`, `engineering/boilerplates-and-templates.md`, `engineering/glossary.md`, `delivery/ci-cd.md`, the `engineering-standards` skill, and the marketplace description match.
+- Links from other repositories to `engineering-docs/tree/main/ai/skills/onboarding`, `.../finish-the-install-agility`, or `.../finish-the-install-storyblok` now return 404.
+
 ### Added, private plugin for internal skills
 
 - The `dotfusion` marketplace lists a second plugin, `dotfusion-docs-private`. Its source is the private repository `Dotfusion/engineering-docs-private`, which holds the skills only our own developers use: `onboarding`, `finish-the-install-agility`, and `finish-the-install-storyblok`. This repository stays public because it shows clients and partners how we work. The three skills still load from `dotfusion-docs` as well, until a later change removes them from this repository.
