@@ -40,7 +40,7 @@ Find a skill by the task in front of you, not by its name.
 
 | When you are | Use | What it does |
 | --- | --- | --- |
-| Starting your first week | [`onboarding`](ai/skills/onboarding/) | Verifies your accounts and toolchain, walks the required reading, gets your assigned project running, and finishes at your first merged pull request |
+| In your first 90 days | [`onboarding`](ai/skills/onboarding/) | Runs a 30/60/90-day plan: learn and get our own website running, then your first tickets on that website, then one feature from concept to release |
 | About to write or change code | [`engineering-standards`](ai/skills/engineering-standards/) | Routes the task to the standard that governs it and names the rules that block a merge. Start here. |
 | Setting up a freshly cloned project | [`finish-the-install-agility`](ai/skills/finish-the-install-agility/) [`finish-the-install-storyblok`](ai/skills/finish-the-install-storyblok/) | Completes per-project setup for the AgilityCMS or Storyblok boilerplate: environment variables, brand colors, fonts, metadata, then verifies it |
 | About to open a pull request | [`pr-review`](ai/skills/pr-review/) | Reviews a diff against the handbook: the rules that block a merge, correctness, accessibility, secrets, tests, and whether docs changed with behavior |
@@ -97,7 +97,7 @@ Every standard, grouped by what you are doing. If you are new, [Start here](star
 
 ### How the team works
 
-- [Developer onboarding](process/developer-onboarding.md). A new developer's first week: the accounts they need and who grants each, the tools, the required reading, and where onboarding ends.
+- [Developer onboarding](process/developer-onboarding.md). A new developer's first 90 days: the accounts they need and who grants each, the tools, the required reading, the training courses, and what is expected by day 30, 60, and 90.
 - [Team working model](process/team-working-model.md). Roles, asynchronous collaboration across time zones, and handoffs.
 - [Design handoff](process/design-handoff.md). What engineering needs from a design before build starts.
 

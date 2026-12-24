@@ -8,6 +8,14 @@ Newest first. Date format is `YYYY-MM-DD`.
 
 ## Unreleased
 
+### Changed, onboarding is a 30/60/90-day plan
+
+- The `onboarding` skill now runs 90 days instead of ending at the first merged pull request. Days 1 to 30 are for learning, with no tickets. Days 31 to 60 hold the first merged pull request and progressively harder tickets. Days 61 to 90 are one feature in one of our projects, from concept and design through to release.
+- Phase 5 sets up Dotfusion's own website instead of a client project, and no client project is touched before day 61. The old flow put a new developer on client work in their first week.
+- The first 30 days now also track introductions, learning the business, reading the whole handbook one section at a time, practicing with the team skills, and one required course, Claude Code 101 from Anthropic. The four required documents keep their soft gate.
+- The progress file at `~/.dotfusion/onboarding.md` tracks the three periods. The skill upgrades an existing file in place and keeps every completed phase.
+- `process/developer-onboarding.md` describes the plan and lists the training courses. `start-here.md` and `README.md` match.
+
 ### Changed, agents folder renamed to ai
 
 - The `agents/` folder is now `ai/`, so the writing standard is `ai/AGENTS.md`, the plugin guide is `ai/PLUGIN-SETUP.md`, and the skills are under `ai/skills/`. The `dotfusion-docs` plugin's root is this whole repository, and Claude Code loads every Markdown file under a plugin's `agents/` folder as a subagent. Each developer's session therefore listed 159 subagents that were handbook pages and skill reference files, including every skill a second time. An `agents` list in the marketplace entry or in a `plugin.json` does not stop this for a marketplace install. After the rename, a session lists no subagents from the plugin, and all twelve skills still load. Every internal link, the plugin manifest, the docs-check workflow, `scripts/lint-docs.mjs`, `CODEOWNERS`, and `LICENSE` point at the new paths. Older entries below keep the paths as they were at the time.
