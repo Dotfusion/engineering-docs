@@ -8,6 +8,12 @@ Newest first. Date format is `YYYY-MM-DD`.
 
 ## Unreleased
 
+### Changed, Storyblok install skill
+
+- `finish-the-install-storyblok`, in the private plugin, matches the boilerplate's move to version 8 of the Storyblok SDK. It prepares the space with `npm run storyblok:setup`, uses `STORYBLOK_DELIVERY_API_TOKEN` and `STORYBLOK_PREVIEW`, supports all five Storyblok regions, and keeps the webhook secret out of the URL. It also renames the project, installs with `npm ci`, and hands the template docs over, as the AgilityCMS skill does. It stops on a repository created from an earlier version of the boilerplate.
+- `delivery/ci-cd.md` and the `pr-review` skill no longer say that every boilerplate gates its end-to-end tests behind `RUN_E2E`. The Storyblok boilerplate runs them on every pull request with no secret.
+- `engineering/boilerplates-and-templates.md` and `README.md` list what the install skills now set up.
+
 ### Changed, internal skills moved to the private plugin
 
 - `onboarding`, `finish-the-install-agility`, and `finish-the-install-storyblok` are removed from this repository. They now load only from the `dotfusion-docs-private` plugin, so their commands change: `/dotfusion-docs:onboarding` is now `/dotfusion-docs-private:onboarding`, and the same for the two install skills. The `dotfusion-docs` plugin holds nine skills, and the private plugin three.

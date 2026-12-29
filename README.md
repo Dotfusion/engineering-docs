@@ -44,7 +44,7 @@ Find a skill by the task in front of you, not by its name.
 | --- | --- | --- |
 | In your first 90 days | `onboarding`, in our private plugin | Runs the 30/60/90-day plan in [Developer onboarding](process/developer-onboarding.md): learn and get our own website running, then your first tickets on that website, then one feature from concept to release |
 | About to write or change code | [`engineering-standards`](ai/skills/engineering-standards/) | Routes the task to the standard that governs it and names the rules that block a merge. Start here. |
-| Setting up a freshly cloned project | `finish-the-install-agility` or `finish-the-install-storyblok`, in our private plugin | Completes per-project setup for the AgilityCMS or Storyblok boilerplate: environment variables, brand colors, fonts, metadata, then verifies it |
+| Setting up a freshly cloned project | `finish-the-install-agility` or `finish-the-install-storyblok`, in our private plugin | Completes per-project setup for the AgilityCMS or Storyblok boilerplate: project name, environment variables, brand colors, fonts, metadata, and the content model, then verifies it |
 | About to open a pull request | [`pr-review`](ai/skills/pr-review/) | Reviews a diff against the handbook: the rules that block a merge, correctness, accessibility, secrets, tests, and whether docs changed with behavior |
 | Documenting a repository | [`project-readme`](ai/skills/project-readme/) | Writes the root `README.md` from the actual codebase, asking about what it cannot determine |
 | Setting up or auditing project docs | [`project-docs`](ai/skills/project-docs/) | Scaffolds `/docs`, fills it from the code, audits it for drift, and records architecture decisions |

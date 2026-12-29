@@ -92,7 +92,7 @@ Against [Data handling and privacy](https://github.com/Dotfusion/engineering-doc
 Against [CI/CD](https://github.com/Dotfusion/engineering-docs/blob/main/delivery/ci-cd.md):
 
 - Required checks still run and still block
-- `RUN_E2E` is set, so end-to-end and Lighthouse jobs actually run
+- End-to-end tests actually run on the pull request. Where the workflow gates a job behind the `RUN_E2E` repository variable, the variable is set
 - The deploy trigger for each environment is unchanged or deliberately changed
 - Rollback still works. A database migration that is not backward compatible makes rollback unsafe and must be called out
 - No secret is inlined in pipeline config
